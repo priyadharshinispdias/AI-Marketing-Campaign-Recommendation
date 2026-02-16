@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.scraper.generic_scraper import generic_scrape
-from backend.recommender import analyze_products
+from backend.recommender import analyze_products, compute_sentiment_and_recommendations
 from backend.database.mongo_db import save_products
 
 app = FastAPI()
@@ -45,5 +45,20 @@ def scrape_site(data: dict):
             "results": products,
             "insights": insights,
         }
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.post("/sentiment")
+def sentiment_analysis(data: dict):
+    """Compute sentiment (positive/negative review estimates) and top 5 products to promote."""
+    products = data.get("products") or []
+    if not products:
+        return {
+            "products_with_sentiment": [],
+            "recommended_to_promote": [],
+        }
+    try:
+        return compute_sentiment_and_recommendations(products)
     except Exception as e:
         return {"error": str(e)}
