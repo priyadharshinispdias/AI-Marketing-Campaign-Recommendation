@@ -1,0 +1,15 @@
+# Sample URLs for AI Marketing Campaign Scraper
+
+Copy any URL below into the Streamlit app and click "Scrape Data".
+
+https://beminimalist.co/collections/all
+https://plumgoodness.com/collections/all
+https://theordinary.com/en-in/skincare
+https://books.toscrape.com/
+https://vilvahstore.com/collections/all
+https://deyga.in/collections/all
+
+---
+Notes:
+- books.toscrape.com is a demo site and usually works reliably.
+- Real store sites may block or limit scraping; if one fails, try another.
